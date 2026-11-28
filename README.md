@@ -58,12 +58,18 @@
 - **CRUDE** - Calibrates regression uncertainty using empirical errors; assumes a common residual-distribution shape after shifting by predicted means and scaling by predicted standard deviations. [Zelikman et al. 2020](<https://arxiv.org/abs/2005.12496> "CRUDE: Calibrating Regression Uncertainty Distributions Empirically; ICML UDL Workshop").
 - **Label-free calibration transfer** - Projects predictions toward compatibility with a calibrated reference using unlabeled paired outputs. Proper-loss improvement requires a calibrated reference and failure of mutual calibration; reference errors can offset the gain. [Kong et al. 2026](<https://arxiv.org/abs/2601.19862v1> "Calibration without Ground Truth; NeurIPS").
 
+For censoring-dependent calibration and model-selection results, see [survival analysis](https://mlpapers.org/models/#survival-analysis).
+
 ## Prediction-set coverage and risk control
 
 - **Conformal prediction under covariate shift** - Weights calibration scores by target-to-training covariate density ratios while holding the conditional response law fixed. Exact known-weight guarantees do not automatically carry over to inaccurately estimated ratios. [Tibshirani et al. 2019](<https://arxiv.org/abs/1904.06019> "Conformal Prediction Under Covariate Shift; NeurIPS").
 - **Split conformal prediction** - Calibrates a fitted predictor's scores on held-out data to form prediction sets. Exchangeability supports finite-sample marginal coverage; report set size and subgroup coverage; the guarantee is not conditional on every input. [Angelopoulos and Bates 2023](<https://arxiv.org/abs/2107.07511> "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification; Foundations and Trends in Machine Learning").
 - **Conformal risk control** - Calibrates a threshold to bound expected loss over calibration and test draws. Requires exchangeable, bounded, non-increasing, right-continuous losses and an achievable target; the guarantee is not per input. [Angelopoulos et al. 2024](<https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html> "Conformal Risk Control; ICLR"); [code](<https://github.com/aangelopoulos/conformal-risk>).
     - **Anytime-valid conformal risk control** - Bounds calibration-conditional risk with high probability simultaneously as IID calibration data accumulate. Requires a fixed nested set family and bounded, monotone, right-continuous loss; does not cover arbitrary online model updates. [Hultberg et al. 2026](<https://arxiv.org/abs/2602.04364v1> "Anytime-Valid Conformal Risk Control; NeurIPS").
+- **Weighted conformal selection** - Under covariate shift, weighted conformal p-values lose the positive-dependence guarantee used by ordinary BH. A selection procedure using auxiliary rejection sets controls FDR in finite samples with known density-ratio weights. [Jin and Candès 2026](<https://doi.org/10.1093/biomet/asaf066> "Model-free selective inference under covariate shift via weighted conformal p-values; Biometrika").
+    - **BH on weighted conformal p-values** - Ordinary BH reaches 11.3585% FDR at a 10% target (80 calibration points, eight tests, weight ratio 137). Separately, when weight ratio is at most calibration size, excess-FDR bounds yield a conservative corrected testing level. [Lim 2026](<https://arxiv.org/abs/2611.21509v1> "Almost Controlled: The FDR of Benjamini-Hochberg on Weighted Conformal p-Values; arXiv").
+
+For Benjamini-Hochberg and variable-selection guarantees, see [false-discovery control](https://mlpapers.org/feature-selection/#resampling-error-control-and-post-selection-inference).
 
 ## Statistical comparisons
 
